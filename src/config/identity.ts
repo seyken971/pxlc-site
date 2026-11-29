@@ -6,7 +6,9 @@
 // être écrite en dur ailleurs.
 export const IDENTITY = {
   legalName: 'Andy Zébus - Entrepreneur Individuel',
-  brandName: 'PXLC - Médiation numérique',
+  brandName: 'PXLC',
+  // Nom long, identique à celui de la page LinkedIn : alternateName du WebSite.
+  brandAlternateName: 'PXLC - Soutien à la parentalité',
   siret: '813 793 528 00031',
   siren: '813 793 528',
   rcsCity: 'Pointe-à-Pitre',
@@ -34,9 +36,12 @@ export const IDENTITY = {
     region: 'Guadeloupe',
     country: 'FR',
   },
-  // Lien court de la fiche Google Business Profile (itinéraire, hasMap et
-  // sameAs du JSON-LD) et coordonnées du point de la fiche.
-  mapsUrl: 'https://maps.app.goo.gl/4UPhQWdzboD6HnAs8',
+  // Lien de partage de la fiche Google Business Profile (hasMap du JSON-LD :
+  // la carte du lieu) et coordonnées du point de la fiche.
+  mapsUrl: 'https://share.google/JrhoZhRDIUfh5E9mj',
+  // Entité Knowledge Graph de la fiche (kgmid) : URL finale et stable, sans
+  // redirection ni paramètre de session, pour le sameAs du JSON-LD.
+  knowledgeGraphUrl: 'https://www.google.com/search?kgmid=/g/11_0nzhrxx',
   geo: { latitude: 16.1496296, longitude: -61.39705 },
   // Horaires publiés sur la fiche Google Business Profile (relevés le
   // 06/09/2026) : lundi à vendredi, fermé le week-end. Format HH:MM attendu

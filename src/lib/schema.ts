@@ -93,7 +93,7 @@ const COPYRIGHT_HOLDER = { '@id': ID.andy }
 const websiteNode: Node<WebSite> = {
   '@id': ID.website,
   '@type': 'WebSite',
-  'alternateName': IDENTITY.brandName,
+  'alternateName': IDENTITY.brandAlternateName,
   'copyrightHolder': COPYRIGHT_HOLDER,
   'copyrightYear': IDENTITY.copyrightSince,
   'description': SITE.description,
@@ -167,8 +167,8 @@ const identityNode: MultiType<ProfessionalService, ['Organization', 'Professiona
     'opens': IDENTITY.openingHours.opens,
   },
   'sameAs': [
-    IDENTITY.mapsUrl,
-    'https://www.linkedin.com/company/pxlc-mediation-numerique/',
+    IDENTITY.knowledgeGraphUrl,
+    'https://www.linkedin.com/company/pxlc-guadeloupe/',
   ],
   'taxID': SIRET_COMPACT,
   'telephone': IDENTITY.telephone,

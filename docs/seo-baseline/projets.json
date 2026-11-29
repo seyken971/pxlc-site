@@ -41,7 +41,7 @@
         {
           "@id": "https://pxlc.fr/#website",
           "@type": "WebSite",
-          "alternateName": "PXLC - Médiation numérique",
+          "alternateName": "PXLC - Soutien à la parentalité",
           "copyrightHolder": {
             "@id": "https://pxlc.fr/#andy"
           },
@@ -128,7 +128,7 @@
             "latitude": 16.1496296,
             "longitude": -61.39705
           },
-          "hasMap": "https://maps.app.goo.gl/4UPhQWdzboD6HnAs8",
+          "hasMap": "https://share.google/JrhoZhRDIUfh5E9mj",
           "identifier": [
             {
               "@type": "PropertyValue",
@@ -166,7 +166,7 @@
               "@id": "https://pxlc.fr/#service"
             }
           },
-          "name": "PXLC - Médiation numérique",
+          "name": "PXLC",
           "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "closes": "17:00",
@@ -180,8 +180,8 @@
             "opens": "08:00"
           },
           "sameAs": [
-            "https://maps.app.goo.gl/4UPhQWdzboD6HnAs8",
-            "https://www.linkedin.com/company/pxlc-mediation-numerique/"
+            "https://www.google.com/search?kgmid=/g/11_0nzhrxx",
+            "https://www.linkedin.com/company/pxlc-guadeloupe/"
           ],
           "taxID": "81379352800031",
           "telephone": "+590690717618",
@@ -313,7 +313,7 @@
         {
           "@id": "https://pxlc.fr/#logo",
           "@type": "ImageObject",
-          "caption": "PXLC - Médiation numérique",
+          "caption": "PXLC",
           "contentUrl": "https://pxlc.fr/logo.svg",
           "height": {
             "@type": "QuantitativeValue",
