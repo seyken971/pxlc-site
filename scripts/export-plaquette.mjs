@@ -40,7 +40,7 @@ const PREVIEWS = process.argv.includes('--previews')
 // Mots-clés du dictionnaire Info du PDF — le reste des métadonnées est lu
 // dans la page rendue (title, author, og:description), une seule source.
 const KEYWORDS = [
-  'médiation numérique', 'écrans', 'famille', 'parent-enfant', 'jeu vidéo', 'Guadeloupe',
+  'soutien à la parentalité', 'parentalité numérique', 'écrans', 'famille', 'parent-enfant', 'jeu vidéo', 'Guadeloupe',
   'structures', 'médiathèque', 'centre social', 'école', 'CCAS', 'SESSAD', 'IME',
 ]
 

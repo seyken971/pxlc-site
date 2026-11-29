@@ -1,6 +1,7 @@
 # PXLC — pxlc-site
 
-Site vitrine de PXLC (médiation numérique, Guadeloupe). Astro, site 100 %
+Site vitrine de PXLC (soutien à la parentalité, spécialité numérique et écrans,
+Guadeloupe). Astro, site 100 %
 statique déployé sur GitHub Pages (`dist/`), zéro JavaScript expédié hors
 quelques scripts vanilla inline (thème, menu mobile, formulaire, filtres).
 

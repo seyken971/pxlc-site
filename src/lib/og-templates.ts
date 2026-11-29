@@ -17,7 +17,7 @@ import { BRAND_HEX } from './brand-colors'
 import { LOGO_NAME, LOGOTYPE } from './logo-geometry'
 
 const F_SANS = 'Plus Jakarta Sans'
-const TAGLINE = 'Médiation numérique · Guadeloupe'
+const TAGLINE = 'Soutien à la parentalité · Guadeloupe'
 
 const palette = {
   bg: BRAND_HEX.ivory,

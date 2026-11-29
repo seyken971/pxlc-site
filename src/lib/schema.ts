@@ -80,9 +80,8 @@ export type PageType = 'WebPage' | 'AboutPage' | 'ContactPage'
 // d'autorité thématique lu par les moteurs et les agents.
 const KNOWS_ABOUT = [
   'Soutien à la parentalité',
-  'Médiation numérique',
-  'Médiation par le jeu vidéo',
   'Parentalité numérique',
+  'Médiation par le jeu vidéo',
   'esport',
   'Guadeloupe',
 ]
@@ -135,7 +134,7 @@ const identityNode: MultiType<ProfessionalService, ['Organization', 'Professiona
     'email': IDENTITY.email,
     'telephone': IDENTITY.telephone,
   },
-  'description': 'PXLC accompagne les familles autour des écrans. Médiation numérique en Guadeloupe, portée par Andy Zébus, auprès des structures qui accompagnent des familles.',
+  'description': 'PXLC accompagne les familles autour des écrans. Soutien à la parentalité en Guadeloupe, spécialité numérique et écrans, porté par Andy Zébus, auprès des structures qui accompagnent des familles.',
   'email': IDENTITY.email,
   'founder': { '@id': ID.andy },
   'foundingDate': '2015',
@@ -184,17 +183,17 @@ const andyNode: Node<Person> = {
     { '@type': 'EducationalOrganization', 'name': 'Université des Antilles' },
     { '@type': 'EducationalOrganization', 'name': 'Institut Supérieur Caraïbe (ISCA)' },
   ],
-  'description': 'Médiateur numérique basé aux Abymes (Guadeloupe). Aide les structures — SESSAD, IME, associations, collectivités — à accompagner les familles autour des écrans : conflits autour du temps d’écran, bonnes pratiques numériques.',
+  'description': 'Basé aux Abymes (Guadeloupe), intervient en soutien à la parentalité, spécialité numérique et écrans (parentalité numérique). Aide les structures — SESSAD, IME, associations, collectivités — à accompagner les familles autour des écrans : conflits autour du temps d’écran, bonnes pratiques numériques.',
   'hasCredential': [
     { '@type': 'EducationalOccupationalCredential', 'credentialCategory': 'Licence', 'name': 'Licence d’anglais, spécialité médiation interculturelle euro-caribéenne — Université des Antilles' },
   ],
   'hasOccupation': {
     '@type': 'Occupation',
-    'name': 'Médiateur numérique',
+    'name': 'Intervenant en soutien à la parentalité',
     'occupationLocation': { '@type': 'AdministrativeArea', 'name': 'Guadeloupe' },
   },
   'image': { '@id': ID.photoAndy },
-  'jobTitle': 'Médiateur numérique',
+  'jobTitle': 'Intervenant en soutien à la parentalité',
   'knowsAbout': KNOWS_ABOUT,
   'knowsLanguage': ['fr', 'en'],
   'name': 'Andy Zébus',
@@ -221,10 +220,10 @@ const serviceNode: Node<Service> = {
     '@type': 'BusinessAudience',
     'audienceType': ['SESSAD', 'IME', 'associations', 'collectivités'],
   },
-  'description': 'Médiation numérique pour les structures qui accompagnent des familles en Guadeloupe. Résolution des conflits autour du temps d’écran, ateliers de bonnes pratiques, vulgarisation numérique.',
-  'name': 'Médiation numérique - Programmes PXLC',
+  'description': 'Soutien à la parentalité pour les structures qui accompagnent des familles en Guadeloupe, spécialité numérique et écrans. Résolution des conflits autour du temps d’écran, ateliers de bonnes pratiques, vulgarisation numérique.',
+  'name': 'Parentalité numérique - Programmes PXLC',
   'provider': { '@id': ID.identity },
-  'serviceType': 'Médiation numérique',
+  'serviceType': 'Soutien à la parentalité',
   'url': `${URL_BASE}/projets/`,
 }
 

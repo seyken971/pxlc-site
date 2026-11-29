@@ -62,6 +62,13 @@ HCSP, est abandonné avec le blog (26 août 2026). Le site tient désormais en
   parents-enfants » partout, « binôme parent-enfant » au singulier). Volumes de
   recherche non vérifiés (pas d'outil de mots-clés) : mesurer sur l'export de
   novembre 2026.
+- **Positionnement** (28 novembre 2026) : « médiation numérique » quitte tout le
+  copy, le JSON-LD et la carte OG au profit de « soutien à la parentalité »,
+  spécialité numérique et écrans (« parentalité numérique »), décision d'Andy.
+  Restent : l'historique Simplon (formateur en médiation numérique, un fait),
+  `IDENTITY.brandName` et le slug LinkedIn, alignés sur la fiche Google et la
+  page LinkedIn tant qu'Andy ne les a pas renommées. URL OG versionnée
+  `?v=2026-11-28`.
 - **IndexNow** : soumission depuis `npm run release` (`scripts/indexnow.mjs`),
   après la vérification de la prod, des seules pages dont le `lastmod` porte le
   commit de fusion — la spec demande de ne soumettre que les URL modifiées.
