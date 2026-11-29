@@ -79,6 +79,7 @@ export type PageType = 'WebPage' | 'AboutPage' | 'ContactPage'
 // Domaines de compétence, partagés par l'entité et par Andy : signal
 // d'autorité thématique lu par les moteurs et les agents.
 const KNOWS_ABOUT = [
+  'Soutien à la parentalité',
   'Médiation numérique',
   'Médiation par le jeu vidéo',
   'Parentalité numérique',
