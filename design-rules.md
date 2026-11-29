@@ -9,14 +9,14 @@
 ### Copy
 
 - Voix 1ère personne « je » — « je » porte les verbes d'action (j'anime, j'accompagne) ; « PXLC » est un nom de marque, jamais sujet d'un verbe d'action dans le copy page (exception : la mission verbatim)
-- 3e personne (« Andy Zébus, créateur de PXLC, accompagne… ») réservée aux meta/OG, mentions légales et documents qui engagent l'entité (devis, conventions, factures)
+- 3e personne (« Andy Zébus (PXLC) accompagne… ») réservée aux meta/OG, mentions légales et documents qui engagent l'entité (devis, conventions, factures)
 - Pas d'emoji, nulle part
 - **Vocabulaire interdit** : addiction, désintoxication, détox numérique, coach, expert, innovant, révolutionnaire — fondement : avis HCSP du 08/03/2021, la MILDECA préfère « usage problématique des écrans » ; utiliser ce terme
 - **Termes naked** (sans guillemets ni traduction) : HCSP, SESSAD, TND, hyperfocus
 - Espaces insécables avant `!`, `?`, `:`, `;`, `»` et entre nombre + unité (`48 h`, `20 min`, `100 €`)
 - Chiffres en numéraux sauf en début de phrase
 - `Parent-Écran-Enfant` au singulier, avec majuscules et traits d'union — jamais « Parents-Écran-Enfant »
-- Ne jamais écrire « fondateur » — écrire « créateur de PXLC »
+- Ne jamais écrire « fondateur », « créateur » ni « gérant » de PXLC (entreprise individuelle, pas de mandat social) — en meta/OG, alt et attributions : « Andy Zébus (PXLC) » ; dans les documents qui engagent l'entité : « Andy Zébus, entrepreneur individuel (EI) »
 - Nommer les clients : terme générique « les structures » — le mot que les acheteurs publics emploient pour eux-mêmes, écoles et centres socioculturels compris (consultation CCAS de Pointe-à-Pitre, 2026). « les lieux qui accueillent des familles » sert de périphrase de variation, jamais de terme canonique : « lieu d'accueil » renvoie au LAEP. En adresse directe, nommer le lieu (« votre médiathèque ») ou « votre structure »
 - Mission en une phrase : « PXLC accompagne les familles autour des écrans. »
 - Cadre réglementaire : toujours citer HCSP 2019-2020 · HAS 2020 ensemble

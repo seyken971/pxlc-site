@@ -416,6 +416,10 @@ function lintNbsp(src, file) {
 // l'entité HTML &nbsp; — d'où (?:&nbsp;|\s)+.
 const FORBIDDEN_PHRASES = [
   {
+    re: /(?:fondateur|fondatrice|créateur|créatrice|gérant|gérante)(?:&nbsp;|\s)+(?:de|du)(?:&nbsp;|\s)+PXLC/gi,
+    msg: '« fondateur / créateur / gérant de PXLC » → « Andy Zébus (PXLC) » (entreprise individuelle, pas de mandat social)',
+  },
+  {
     re: /intervenants(?:&nbsp;|\s)+culturels/gi,
     msg: '« intervenants culturels » → un seul intervenant culturel (Lékoklaya) : toujours au singulier',
   },
