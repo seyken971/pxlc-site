@@ -36,10 +36,11 @@ Le contexte de positionnement et de stratégie vit dans `CLAUDE.local.md`
 @design-rules.md
 
 - Copie de travail partagée hors dépôt : l'artifact Claude « PXLC Design
-  System » (https://claude.ai/artifact/MaAk98oP4NWz69KsCjRT73, type Design
-  System, recréé le 15/11/2026 depuis ce dépôt ; l'ancien projet Claude
-  Design n'est plus suivi). Le dépôt reste la source : toute évolution de
-  jetons, de logo ou de règle se reporte dans l'artifact.
+  System » (https://claude.ai/artifact/TztS6yneVJ2dqSaNMLdhPw, type Design
+  System, recréé le 28/11/2026 depuis ce dépôt au commit 64ae546 ;
+  l'artifact du 15/11/2026 et l'ancien projet Claude Design ne sont plus
+  suivis). Le dépôt reste la source : toute évolution de jetons, de logo
+  ou de règle se reporte dans l'artifact.
 
 - `design.md` (tokens, palette, classes CSS : la référence complète) et
   `design-rules.md` (les règles brand seules, importées ci-dessus) sont
