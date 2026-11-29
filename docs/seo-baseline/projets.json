@@ -13,7 +13,7 @@
     "author": "Andy Zébus",
     "color-scheme": "light dark",
     "description": "Le jeu vidéo en atelier parents-enfants au SESSAD Lékoklaya (Guadeloupe, 2026) : déroulé, thèmes et indicateurs suivis.",
-    "og:description": "Andy Zébus, créateur de PXLC, conduit des projets de médiation numérique auprès des familles en Guadeloupe.",
+    "og:description": "Andy Zébus (PXLC) conduit des projets de médiation numérique auprès des familles en Guadeloupe.",
     "og:image": "https://pxlc.fr/og/site.png?v=1200x675",
     "og:image:alt": "Logo PXLC — Médiation numérique · Guadeloupe",
     "og:image:height": "675",
@@ -46,7 +46,7 @@
             "@id": "https://pxlc.fr/#andy"
           },
           "copyrightYear": 2015,
-          "description": "Andy Zébus, créateur de PXLC, aide les structures en Guadeloupe à accompagner les familles autour des écrans.",
+          "description": "Andy Zébus (PXLC) aide les structures en Guadeloupe à accompagner les familles autour des écrans.",
           "inLanguage": "fr-FR",
           "name": "PXLC",
           "publisher": {
@@ -150,6 +150,7 @@
             "@id": "https://pxlc.fr/#photo-event"
           },
           "knowsAbout": [
+            "Soutien à la parentalité",
             "Médiation numérique",
             "Médiation par le jeu vidéo",
             "Parentalité numérique",
@@ -225,6 +226,7 @@
           },
           "jobTitle": "Médiateur numérique",
           "knowsAbout": [
+            "Soutien à la parentalité",
             "Médiation numérique",
             "Médiation par le jeu vidéo",
             "Parentalité numérique",

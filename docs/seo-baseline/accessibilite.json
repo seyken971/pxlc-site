@@ -46,7 +46,7 @@
             "@id": "https://pxlc.fr/#andy"
           },
           "copyrightYear": 2015,
-          "description": "Andy Zébus, créateur de PXLC, aide les structures en Guadeloupe à accompagner les familles autour des écrans.",
+          "description": "Andy Zébus (PXLC) aide les structures en Guadeloupe à accompagner les familles autour des écrans.",
           "inLanguage": "fr-FR",
           "name": "PXLC",
           "publisher": {
@@ -147,6 +147,7 @@
             "@id": "https://pxlc.fr/#photo-event"
           },
           "knowsAbout": [
+            "Soutien à la parentalité",
             "Médiation numérique",
             "Médiation par le jeu vidéo",
             "Parentalité numérique",
@@ -222,6 +223,7 @@
           },
           "jobTitle": "Médiateur numérique",
           "knowsAbout": [
+            "Soutien à la parentalité",
             "Médiation numérique",
             "Médiation par le jeu vidéo",
             "Parentalité numérique",

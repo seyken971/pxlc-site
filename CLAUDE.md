@@ -22,9 +22,13 @@ Le contexte de positionnement et de stratégie vit dans `CLAUDE.local.md`
   page (exception : la mission verbatim ci-dessus). Apparaît comme nom de
   l'offre : « les ateliers PXLC », « contacter PXLC ».
 - **Meta, OG images, mentions légales, références tierces** : 3e personne OK
-  (« Andy Zébus, créateur de PXLC, accompagne… »).
+  (« Andy Zébus (PXLC) accompagne… »).
 - Jamais « Andy Zébus accompagne » dans le copy des pages.
-- Jamais « fondateur » → « créateur de PXLC ».
+- Jamais « fondateur », « créateur » ni « gérant » de PXLC : c'est une
+  entreprise individuelle (micro-entreprise), sans mandat social. Meta, OG,
+  alt et attributions : « Andy Zébus (PXLC) ». Documents qui engagent
+  l'entité (devis, conventions, factures) : « Andy Zébus, entrepreneur
+  individuel (EI) ». Outillé par `ds-lint` R12.
 
 ## Design system & règles de marque
 
