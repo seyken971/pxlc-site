@@ -12,7 +12,7 @@ import { IDENTITY } from '../config/identity'
 // Chaque étape porte le temps de la méthode (accueil, plaquette) qu'elle met
 // en œuvre : les deux présentations se lisent l'une dans l'autre.
 const steps = [
-  { num: '01', phase: 'Temps 1 · diagnostic', title: 'Préparation', detail: 'Entretiens familiaux menés avec l’équipe pluridisciplinaire et le médiateur numérique : profil ludique de chaque enfant, usages et attentes des parents, construction des binômes parent-enfant. Le diagnostic partagé qui conditionne la suite.' },
+  { num: '01', phase: 'Temps 1 · diagnostic', title: 'Préparation', detail: 'Entretiens familiaux que je mène avec l’équipe pluridisciplinaire : profil ludique de chaque enfant, usages et attentes des parents, construction des binômes parent-enfant. Le diagnostic partagé qui conditionne la suite.' },
   { num: '02', phase: 'Temps 2 · stratégie', title: 'Ateliers thématiques parents-enfants', detail: 'Coopération · Émotions & récits · Différence & complémentarité — travaillés par le jeu vidéo comme support de médiation, jamais comme problème.' },
   { num: '03', phase: 'Temps 2 · stratégie', title: 'Groupe de parole familiale', detail: 'Régulation, limites pour un usage régulé, repères d’usage problématique, posture parentale : l’accompagnement parental que le cadre HCSP désigne comme le facteur clé.' },
   { num: '04', phase: 'Temps 3 · suivi', title: 'Bilan', detail: 'Synthèse des acquis parent et enfant, pistes de continuité à la maison, transmission écrite à l’équipe — avec les recommandations HCSP mobilisées.' },
@@ -36,14 +36,14 @@ const indicators = [
 const seo = {
   title: 'Jeu vidéo en atelier parents-enfants, en Guadeloupe',
   description: 'Le jeu vidéo en atelier parents-enfants au SESSAD Lékoklaya (Guadeloupe, 2026) : déroulé, thèmes et indicateurs suivis.',
-  ogDescription: 'Andy Zébus (PXLC) conduit des projets de médiation numérique auprès des familles en Guadeloupe.',
+  ogDescription: 'Andy Zébus (PXLC) conduit des projets de parentalité numérique auprès des familles en Guadeloupe.',
 }
 
 // Le Service #service global est référencé via `about` pour rattacher la page
 // au graphe.
 const schemaGraph = pageGraph({
   path: '/projets/',
-  name: 'Projets de médiation numérique pour les lieux qui accueillent des familles',
+  name: 'Projets de parentalité numérique pour les lieux qui accueillent des familles',
   description: seo.description,
   aboutId: ID.service,
   crumbs: breadcrumbItems('/projets/'),

@@ -4,7 +4,7 @@
 
 ## Le site
 
-- [Accueil](https://pxlc.fr/): La médiation numérique parent-enfant en Guadeloupe et la méthode PXLC en trois temps.
+- [Accueil](https://pxlc.fr/): Le soutien à la parentalité autour des écrans en Guadeloupe et la méthode PXLC en trois temps.
 - [Projets](https://pxlc.fr/projets/): Le projet Parent-Écran-Enfant conduit au SESSAD Lékoklaya en 2026 — déroulé en quatre étapes, thèmes d'atelier, indicateurs suivis.
-- [À propos d'Andy Zébus](https://pxlc.fr/a-propos/): Le parcours d'Andy Zébus (PXLC), entre esport, médiation numérique et conseil institutionnel en Guadeloupe.
+- [À propos d'Andy Zébus](https://pxlc.fr/a-propos/): Le parcours d'Andy Zébus (PXLC), de l'esport et du conseil institutionnel au soutien à la parentalité en Guadeloupe.
 - [Contact](https://pxlc.fr/contact/): Réserver un échange de 20 min, ou demander un devis par e-mail ou par téléphone.

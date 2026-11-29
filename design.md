@@ -617,8 +617,8 @@ Surface SEO d'une page dans le head : title, canonical, metas, OG et Twitter, JS
 | `ogTitle` | `string` | `fullTitle` | og:title si différent du titre complet (ex. sans le suffixe « · PXLC », og:site_name portant déjà la marque). |
 | `ogType` | `'website' \| 'article'` | `'website'` | og:type de la page. |
 | `robots` | `string` | `'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'` | Directive meta robots (noindex pour les pages hors sitemap). |
-| `ogImage` | `string` | ``${SITE.url}/og/site.png?v=1200x675`` | URL absolue de l'image OG (1200×675, 16:9). |
-| `ogImageAlt` | `string` | `'Logo PXLC — Médiation numérique · Guadeloupe'` | Texte alternatif de l'image OG — la carte de marque par défaut. |
+| `ogImage` | `string` | ``${SITE.url}/og/site.png?v=2026-11-28`` | URL absolue de l'image OG (1200×675, 16:9). |
+| `ogImageAlt` | `string` | `'Logo PXLC — Soutien à la parentalité · Guadeloupe'` | Texte alternatif de l'image OG — la carte de marque par défaut. |
 | `schemaGraph` | `object[]` | — | Graphe schema.org complet de la page (nœuds du @graph). |
 | `colorScheme` | `'light dark' \| 'light'` | `'light dark'` | `light dark` par défaut ; `light` pour une page au thème épinglé. |
 

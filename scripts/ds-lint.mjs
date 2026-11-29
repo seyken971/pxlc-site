@@ -423,6 +423,10 @@ const FORBIDDEN_PHRASES = [
     re: /intervenants(?:&nbsp;|\s)+culturels/gi,
     msg: '« intervenants culturels » → un seul intervenant culturel (Lékoklaya) : toujours au singulier',
   },
+  {
+    re: /médiat(?:eur|rice)s?(?:&nbsp;|s)+numériques?/gi,
+    msg: '« médiateur numérique » → soutien à la parentalité, spécialité numérique et écrans (parentalité numérique)',
+  },
   // Graphies officielles des instances de santé — sensibles à la casse (pas de
   // flag i) : c'est la majuscule fautive qu'on chasse, la forme correcte passe.
   {

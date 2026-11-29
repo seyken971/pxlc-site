@@ -14,8 +14,8 @@
     "color-scheme": "light dark",
     "description": "Andy Zébus aide les structures en Guadeloupe à soutenir la parentalité autour des écrans.",
     "og:description": "Andy Zébus aide les structures à accompagner les familles autour des écrans — binômes parent-enfant, avec votre équipe.",
-    "og:image": "https://pxlc.fr/og/site.png?v=1200x675",
-    "og:image:alt": "Logo PXLC — Médiation numérique · Guadeloupe",
+    "og:image": "https://pxlc.fr/og/site.png?v=2026-11-28",
+    "og:image:alt": "Logo PXLC — Soutien à la parentalité · Guadeloupe",
     "og:image:height": "675",
     "og:image:type": "image/png",
     "og:image:width": "1200",
@@ -41,7 +41,7 @@
         {
           "@id": "https://pxlc.fr/#website",
           "@type": "WebSite",
-          "alternateName": "PXLC - Médiation numérique",
+          "alternateName": "PXLC - Soutien à la parentalité",
           "copyrightHolder": {
             "@id": "https://pxlc.fr/#andy"
           },
@@ -120,7 +120,7 @@
             "email": "contact@pxlc.fr",
             "telephone": "+590690717618"
           },
-          "description": "PXLC accompagne les familles autour des écrans. Médiation numérique en Guadeloupe, portée par Andy Zébus, auprès des structures qui accompagnent des familles.",
+          "description": "PXLC accompagne les familles autour des écrans. Soutien à la parentalité en Guadeloupe, spécialité numérique et écrans, porté par Andy Zébus, auprès des structures qui accompagnent des familles.",
           "email": "contact@pxlc.fr",
           "founder": {
             "@id": "https://pxlc.fr/#andy"
@@ -131,7 +131,7 @@
             "latitude": 16.1496296,
             "longitude": -61.39705
           },
-          "hasMap": "https://maps.app.goo.gl/4UPhQWdzboD6HnAs8",
+          "hasMap": "https://share.google/JrhoZhRDIUfh5E9mj",
           "identifier": [
             {
               "@type": "PropertyValue",
@@ -154,9 +154,8 @@
           },
           "knowsAbout": [
             "Soutien à la parentalité",
-            "Médiation numérique",
-            "Médiation par le jeu vidéo",
             "Parentalité numérique",
+            "Médiation par le jeu vidéo",
             "esport",
             "Guadeloupe"
           ],
@@ -170,7 +169,7 @@
               "@id": "https://pxlc.fr/#service"
             }
           },
-          "name": "PXLC - Médiation numérique",
+          "name": "PXLC",
           "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "closes": "17:00",
@@ -184,8 +183,8 @@
             "opens": "08:00"
           },
           "sameAs": [
-            "https://maps.app.goo.gl/4UPhQWdzboD6HnAs8",
-            "https://www.linkedin.com/company/pxlc-mediation-numerique/"
+            "https://www.google.com/search?kgmid=/g/11_0nzhrxx",
+            "https://www.linkedin.com/company/pxlc-guadeloupe/"
           ],
           "taxID": "81379352800031",
           "telephone": "+590690717618",
@@ -208,7 +207,7 @@
               "name": "Institut Supérieur Caraïbe (ISCA)"
             }
           ],
-          "description": "Médiateur numérique basé aux Abymes (Guadeloupe). Aide les structures — SESSAD, IME, associations, collectivités — à accompagner les familles autour des écrans : conflits autour du temps d’écran, bonnes pratiques numériques.",
+          "description": "Basé aux Abymes (Guadeloupe), intervient en soutien à la parentalité, spécialité numérique et écrans (parentalité numérique). Aide les structures — SESSAD, IME, associations, collectivités — à accompagner les familles autour des écrans : conflits autour du temps d’écran, bonnes pratiques numériques.",
           "hasCredential": [
             {
               "@type": "EducationalOccupationalCredential",
@@ -218,7 +217,7 @@
           ],
           "hasOccupation": {
             "@type": "Occupation",
-            "name": "Médiateur numérique",
+            "name": "Intervenant en soutien à la parentalité",
             "occupationLocation": {
               "@type": "AdministrativeArea",
               "name": "Guadeloupe"
@@ -227,12 +226,11 @@
           "image": {
             "@id": "https://pxlc.fr/#photo-andy"
           },
-          "jobTitle": "Médiateur numérique",
+          "jobTitle": "Intervenant en soutien à la parentalité",
           "knowsAbout": [
             "Soutien à la parentalité",
-            "Médiation numérique",
-            "Médiation par le jeu vidéo",
             "Parentalité numérique",
+            "Médiation par le jeu vidéo",
             "esport",
             "Guadeloupe"
           ],
@@ -272,12 +270,12 @@
               "collectivités"
             ]
           },
-          "description": "Médiation numérique pour les structures qui accompagnent des familles en Guadeloupe. Résolution des conflits autour du temps d’écran, ateliers de bonnes pratiques, vulgarisation numérique.",
-          "name": "Médiation numérique - Programmes PXLC",
+          "description": "Soutien à la parentalité pour les structures qui accompagnent des familles en Guadeloupe, spécialité numérique et écrans. Résolution des conflits autour du temps d’écran, ateliers de bonnes pratiques, vulgarisation numérique.",
+          "name": "Parentalité numérique - Programmes PXLC",
           "provider": {
             "@id": "https://pxlc.fr/#identity"
           },
-          "serviceType": "Médiation numérique",
+          "serviceType": "Soutien à la parentalité",
           "url": "https://pxlc.fr/projets/"
         },
         {
@@ -318,7 +316,7 @@
         {
           "@id": "https://pxlc.fr/#logo",
           "@type": "ImageObject",
-          "caption": "PXLC - Médiation numérique",
+          "caption": "PXLC",
           "contentUrl": "https://pxlc.fr/logo.svg",
           "height": {
             "@type": "QuantitativeValue",
