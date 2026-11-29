@@ -67,9 +67,10 @@ HCSP, est abandonné avec le blog (26 août 2026). Le site tient désormais en
 - **Positionnement** (28 novembre 2026) : « médiation numérique » quitte tout le
   copy, le JSON-LD et la carte OG au profit de « soutien à la parentalité »,
   spécialité numérique et écrans (« parentalité numérique »), décision d'Andy.
-  Restent : l'historique Simplon (formateur en médiation numérique, un fait),
-  `IDENTITY.brandName` devient « PXLC », comme la nouvelle fiche Google. La page LinkedIn, renommée le 28 novembre 2026 (« PXLC - Soutien à
-  la parentalité »), passe de `/company/pxlc-mediation-numerique/` à
+  Seul reste l'historique Simplon (formateur en médiation numérique, un fait).
+  `IDENTITY.brandName` devient « PXLC », comme la nouvelle fiche Google. La
+  page LinkedIn, renommée le 28 novembre 2026 (« PXLC - Soutien à la
+  parentalité »), passe de `/company/pxlc-mediation-numerique/` à
   `/company/pxlc-guadeloupe/` (pied de page et `sameAs`). URL OG versionnée
   `?v=2026-11-28`.
 - **IndexNow** : soumission depuis `npm run release` (`scripts/indexnow.mjs`),
