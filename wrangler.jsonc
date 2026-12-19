@@ -1,0 +1,22 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Site 100 % statique servi par Cloudflare Workers (Static Assets), sans
+  // code Worker : Cloudflare sert dist/ tel quel depuis son réseau.
+  // Déployé par .github/workflows/deploy.yml (push main) via `wrangler deploy`.
+  "name": "pxlc-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Toute URL inconnue reçoit dist/404.html avec un vrai statut 404.
+    "not_found_handling": "404-page",
+    // Comme GitHub Pages : /a-propos redirige vers /a-propos/, forme
+    // canonique du site (trailingSlash: 'always' dans astro.config.mjs).
+    "html_handling": "auto-trailing-slash"
+  },
+  // Domaine de production. Exige que la zone pxlc.fr soit dans le même compte
+  // Cloudflare et qu'aucun enregistrement DNS A/AAAA/CNAME n'existe déjà sur
+  // pxlc.fr (supprimer ceux de GitHub Pages juste avant le premier déploiement).
+  "routes": [{ "pattern": "pxlc.fr", "custom_domain": true }],
+  // Adresse de secours pxlc-site.<compte>.workers.dev, utile pour vérifier.
+  "workers_dev": true
+}
