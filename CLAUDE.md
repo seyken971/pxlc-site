@@ -171,6 +171,10 @@ texte : elle assimile l'espace insécable à l'espace simple.
   `fetch` runtime vers un autre domaine serait bloqué (`connect-src 'self'`).
 - Trailing slash partout : canonical = forme avec slash, Cloudflare
   redirige (307) la forme sans slash (`html_handling` de `wrangler.jsonc`).
+- Déploiement : Cloudflare Workers Builds (intégration Git du Worker
+  `pxlc-site`, réglée dans le tableau de bord Cloudflare) publie chaque push
+  sur main et une prévisualisation par PR. Il n'attend pas la CI GitHub
+  (`ci.yml`, gate seule) : ne rien pousser sur main hors `npm run release`.
 - En-têtes HTTP (sécurité, cache immuable de `/_astro/*`) : `public/_headers`,
   lu par wrangler au déploiement et exigé par check-links. La CSP, elle,
   reste en `<meta>`.

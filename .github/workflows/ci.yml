@@ -1,4 +1,9 @@
-name: Deploy to Cloudflare
+name: CI
+
+# Gate de qualité seule : le déploiement est fait par Cloudflare (Workers
+# Builds, intégration Git du Worker pxlc-site), qui construit et publie main à
+# chaque push et une prévisualisation pour chaque PR. La fusion sur main passe
+# par `npm run release`, qui attend que ce workflow soit vert.
 
 on:
   push:
@@ -6,25 +11,16 @@ on:
   pull_request:
   workflow_dispatch:
 
-# contents: read suffit : le déploiement passe par un jeton d'API Cloudflare
-# (secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID), pas par GitHub.
 permissions:
   contents: read
 
-env:
-  # Version de wrangler épinglée (Node ≥ 22.19) : un déploiement ne change
-  # pas de comportement sans commit. À monter à la main, wrangler n'étant pas
-  # une dépendance du projet (Dependabot ne la voit pas).
-  WRANGLER_VERSION: 4.176.0
-
 # Groupe scopé par ref pour que les PRs Dependabot ne s'annulent pas mutuellement
 # ni le run main. cancel-in-progress conditionnel à la ref :
-#   - main : on NE coupe JAMAIS un run en cours ; les pushes main successifs se
-#     mettent en file — le dernier gagne. Le job deploy a en plus son propre
-#     groupe « production ».
+#   - main : on ne coupe pas un run en cours ; les pushes main successifs se
+#     mettent en file — le dernier gagne.
 #   - PR / branches : on garde l'annulation des runs redondants (économie CI).
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
@@ -87,61 +83,3 @@ jobs:
         # un vrai navigateur (color-contrast, target-size) et les états
         # dynamiques (menu mobile ouvert, FAQ dépliée).
         run: npm run a11y:runtime
-
-      - name: Upload dist
-        # Seul main déploie : le build vérifié passe tel quel au job deploy.
-        if: github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v7
-        with:
-          name: dist
-          path: dist/
-          # dist/_headers commence par un tiret bas mais n'est pas caché ;
-          # include-hidden-files reste à false.
-          retention-days: 1
-          if-no-files-found: error
-
-  deploy:
-    # Job séparé : le jeton Cloudflare n'entre jamais dans un job qui a exécuté
-    # npm ci (scripts d'installation des dépendances), et GitHub trace chaque
-    # mise en production dans l'environnement « production ».
-    needs: build
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    environment:
-      name: production
-      url: https://pxlc.fr
-    concurrency:
-      # Jamais deux déploiements en parallèle, jamais un upload coupé.
-      group: production
-      cancel-in-progress: false
-    steps:
-      - name: Checkout wrangler.jsonc
-        # Seule la config est utile : pas de package.json, donc pas
-        # d'installation des dépendances du site.
-        uses: actions/checkout@v7
-        with:
-          sparse-checkout: wrangler.jsonc
-          sparse-checkout-cone-mode: false
-
-      - name: Download dist
-        uses: actions/download-artifact@v8
-        with:
-          name: dist
-          path: dist
-
-      - name: Setup Node.js 24 LTS
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-
-      - name: Deploy to Cloudflare Workers
-        # Envoie dist/ (config : wrangler.jsonc, en-têtes : dist/_headers) —
-        # seulement les fichiers modifiés. Cloudflare bascule sur la nouvelle
-        # version en une fois : pas d'état intermédiaire visible.
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: >-
-          npx --yes wrangler@${{ env.WRANGLER_VERSION }} deploy
-          --message "Commit ${{ github.sha }} (run ${{ github.run_id }})"
