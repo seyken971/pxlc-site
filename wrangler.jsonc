@@ -18,5 +18,9 @@
   // Cloudflare, qui crée lui-même l'enregistrement DNS du domaine.
   "routes": [{ "pattern": "pxlc.fr", "custom_domain": true }],
   // Adresse de secours pxlc-site.<compte>.workers.dev, utile pour vérifier.
-  "workers_dev": true
+  "workers_dev": true,
+  // Prévisualisation de chaque PR par Workers Builds (`npx wrangler preview`,
+  // commande de déploiement hors production) : le bloc est exigé, même vide —
+  // assets et compatibilité restent au niveau racine.
+  "previews": {}
 }
