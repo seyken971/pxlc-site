@@ -169,8 +169,11 @@ texte : elle assimile l'espace insécable à l'espace simple.
   `Astro.csp.insertScriptHash`, la config celui du script anti-flash
   (`src/lib/theme-script.ts`, seul `is:inline` du site avec la 404). Un
   `fetch` runtime vers un autre domaine serait bloqué (`connect-src 'self'`).
-- Trailing slash partout : canonical = forme avec slash, GitHub Pages
-  301-redirige la forme sans slash.
+- Trailing slash partout : canonical = forme avec slash, Cloudflare
+  redirige (307) la forme sans slash (`html_handling` de `wrangler.jsonc`).
+- En-têtes HTTP (sécurité, cache immuable de `/_astro/*`) : `public/_headers`,
+  lu par wrangler au déploiement et exigé par check-links. La CSP, elle,
+  reste en `<meta>`.
 - `lastmod` du sitemap = date du dernier commit touchant la page
   (`scripts/sitemap-lastmod.mjs`) — d'où le `fetch-depth: 0` du workflow.
 - `public/robots.txt` est statique (3 groupes : tous, bots d'entraînement IA

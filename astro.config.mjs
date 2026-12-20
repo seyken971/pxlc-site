@@ -5,18 +5,19 @@ import { createLastmod } from './scripts/sitemap-lastmod.mjs'
 import { THEME_SCRIPT } from './src/lib/theme-script.ts'
 import { IDENTITY } from './src/config/identity.ts'
 
-// GitHub Pages sert chaque page en `/chemin/index.html` : l'URL avec slash
-// final répond 200, la version sans slash 301-redirige vers elle. On aligne
-// donc canonical + sitemap + liens internes sur la forme avec slash
-// (trailingSlash + format directory).
+// Cloudflare sert chaque page en `/chemin/index.html` : l'URL avec slash
+// final répond 200, la version sans slash redirige vers elle (html_handling
+// auto-trailing-slash, wrangler.jsonc). On aligne donc canonical + sitemap +
+// liens internes sur la forme avec slash (trailingSlash + format directory).
 
 // <lastmod> : date du dernier commit touchant la page, repli sur l'horodatage
 // du build — politique détaillée dans scripts/sitemap-lastmod.mjs.
 const buildStamp = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z')
 const lastmodFor = createLastmod(buildStamp)
 
-// GitHub Pages ne permet pas d'en-tête HTTP : Astro émet la CSP en <meta> sur
-// chaque page, avec les hashes des scripts et styles qu'il traite. Restent à
+// Astro émet la CSP en <meta> sur chaque page, avec les hashes des scripts et
+// styles qu'il traite — les autres en-têtes HTTP (sécurité, cache) sont dans
+// public/_headers. Restent à
 // déclarer à la main le script anti-flash (`is:inline`, donc non traité par
 // Astro) — le JSON-LD, lui, est haché page par page dans BaseLayout.
 const themeScriptHash = `sha256-${createHash('sha256').update(THEME_SCRIPT, 'utf8').digest('base64')}`
@@ -25,8 +26,8 @@ export default defineConfig({
   site: 'https://pxlc.fr',
   trailingSlash: 'always',
   // Anciennes URL encore connues de Google (Search Console, 23/10/2026) qui ont
-  // un équivalent : GitHub Pages n'a pas de redirection serveur, Astro émet une
-  // page meta refresh (noindex, canonical vers la cible), lue comme permanente.
+  // un équivalent : sans adaptateur, Astro émet une page meta refresh (noindex,
+  // canonical vers la cible), lue comme permanente.
   // Les URL sans équivalent restent en 404. Garder chaque renvoi au moins un
   // an : Google ne transfère l'indexation qu'après plusieurs passages, et
   // /structures/, retiré un mois après la refonte, était encore indexée en 404.
