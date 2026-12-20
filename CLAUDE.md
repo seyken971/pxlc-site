@@ -185,7 +185,9 @@ texte : elle assimile l'espace insécable à l'espace simple.
   lu par wrangler au déploiement et exigé par check-links. La CSP, elle,
   reste en `<meta>`.
 - `lastmod` du sitemap = date du dernier commit touchant la page
-  (`scripts/sitemap-lastmod.mjs`) — d'où le `fetch-depth: 0` du workflow.
+  (`scripts/sitemap-lastmod.mjs`), qui exige l'historique git complet : la CI
+  clone avec `fetch-depth: 0`, et sur le clone superficiel de Workers Builds
+  le script lance `git fetch --unshallow` (repli : horodatage du build).
 - `public/robots.txt` est statique (3 groupes : tous, bots d'entraînement IA
   refusés, bots de recherche IA autorisés) — le maintenir à la main.
 - Les originaux de `public/img/photos/` restent en place, référencés par le
