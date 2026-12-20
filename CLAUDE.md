@@ -115,8 +115,9 @@ Les scripts sont listés dans `package.json` ; ce qui ne s'en déduit pas :
   un bug à contourner.
 - `npm run seo:accept` — recapture la baseline après un écart SEO voulu (voir
   ci-dessous).
-- `npm run release -- <n>` — CI de la PR, fusion en squash, déploiement, vérif prod,
-  puis soumission IndexNow (Bing, Yandex, Naver, Seznam ; pas Google) des pages
+- `npm run release -- <n>` — CI et prévisualisation Cloudflare de la PR
+  (toutes deux vertes), fusion en squash, déploiement, vérif prod, puis
+  soumission IndexNow (Bing, Yandex, Naver, Seznam ; pas Google) des pages
   dont le lastmod porte le commit de fusion — non bloquante. La clé est publique
   (`public/<clé>.txt`, exigée par check-links) ; `npm run indexnow -- --all`
   resoumet toutes les URLs du sitemap après un changement de composant partagé.
