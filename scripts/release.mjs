@@ -17,6 +17,8 @@
  *      — un run peut mettre du temps à être planifié), puis gh run watch ;
  *   5. prod : chaque <loc> du sitemap répond 200 avec un canonical égal à
  *      l'URL, et la liste des URLs est celle du build local (dist) s'il existe ;
+ *      l'accueil porte les en-têtes de public/_headers (sinon Cloudflare ne
+ *      les a pas lus) ;
  *   6. IndexNow : soumet les pages dont le lastmod porte le commit de fusion
  *      (scripts/indexnow.mjs) — jamais bloquant, `npm run indexnow -- --all`
  *      pour tout resoumettre.
@@ -113,6 +115,10 @@ const main = async () => {
   }
   console.log(rows.join('\n'))
   if (!ok) fail('au moins une page de prod ne répond pas comme attendu')
+
+  const home = await fetch(`${SITE}/`, { cache: 'no-store' })
+  if (home.headers.get('x-content-type-options') !== 'nosniff') fail('en-têtes de public/_headers absents de la prod')
+  console.log('  ✓ en-têtes HTTP de public/_headers servis')
 
   step('IndexNow')
   await submitIndexNow({ since: run('git', ['log', '-1', '--format=%cI', sha]) })
