@@ -99,10 +99,14 @@ Le pipeline `deploy.yml` tourne sur `push main` et sur chaque **pull request** 
 
 ```
 checkout → node 24 → npm install → lint → typecheck
-→ build (gates pre/post) → verify output (index, sitemap, robots, .nojekyll, CNAME)
+→ build (gates pre/post) → verify output (index, sitemap, robots, _headers, clé IndexNow)
 → a11y static → a11y runtime (Playwright Chromium)
-→ wrangler deploy vers Cloudflare (main uniquement)
+→ job deploy (main uniquement) : dist/ du build vérifié → wrangler deploy vers Cloudflare
 ```
+
+Le job `deploy` tourne à part, dans l'environnement GitHub `production` (URL et historique des mises en production dans l'onglet Environments) : seul job à recevoir les secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`, il n'installe pas les dépendances du site. La version de wrangler y est épinglée (`WRANGLER_VERSION`), à monter à la main.
+
+En-têtes HTTP (sécurité, cache immuable de `/_astro/*`) : `public/_headers`, lu par Cloudflare au déploiement. La CSP reste émise en `<meta>` par Astro.
 
 Le workflow `lighthouse.yml` tourne chaque dimanche 18 h UTC (non-bloquant, summary Markdown dans l'onglet Actions).
 
