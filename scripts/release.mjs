@@ -8,9 +8,8 @@
  *   npm run release             (PR de la branche courante)
  *
  * Étapes :
- *   1. CI de la PR : le check « build » (workflow CI) doit être vert sur la
- *      tête de la PR ; la prévisualisation Workers Builds est affichée, non
- *      bloquante ;
+ *   1. checks de la PR, sur sa tête : « build » (workflow CI) et la
+ *      prévisualisation « Workers Builds » doivent être verts (15 min max) ;
  *   2. gh pr merge --squash --delete-branch ;
  *   3. git fetch origin main — le commit de fusion est lu sur origin/main,
  *      puis bascule sur main (ff-only) si elle n'est pas occupée par un autre
@@ -57,23 +56,23 @@ const main = async () => {
   if (state !== 'OPEN') fail(`PR #${pr} n'est pas ouverte (${state})`)
   console.log(`PR #${pr} — ${title} (${headRefName})`)
 
-  step('CI de la PR')
-  // Seul le check « build » du workflow CI bloque (15 min max, son timeout) :
-  // la prévisualisation Workers Builds est signalée sans bloquer.
-  let ci = null
+  step('Checks de la PR')
+  // La CI GitHub et la prévisualisation Cloudflare bloquent toutes deux : une
+  // prévisualisation en échec annonce un build de production en échec.
+  const required = [CI_CHECK, DEPLOY_CHECK]
+  const pick = (checks, name) => checks.find(c => c.name === name || c.name.startsWith(`${name}:`)) ?? null
+  let found = []
   for (let i = 0; i < 90; i++) {
     const { check_runs: checks } = json('gh', ['api', `repos/{owner}/{repo}/commits/${headRefOid}/check-runs`])
-    ci = checks.find(c => c.name === CI_CHECK) ?? null
-    if (ci?.status === 'completed') {
-      const preview = checks.find(c => c.name.startsWith(DEPLOY_CHECK))
-      if (preview) console.log(`  ${preview.conclusion === 'success' ? '✓' : '!'} ${preview.name} : ${preview.conclusion ?? preview.status} (non bloquant)`)
-      break
-    }
-    if (i % 6 === 0) console.log(`  ${CI_CHECK} : ${ci ? ci.status : 'pas encore planifié'}…`)
+    found = required.map(name => [name, pick(checks, name)])
+    if (found.every(([, c]) => c?.status === 'completed')) break
+    if (i % 6 === 0) console.log(`  ${found.map(([n, c]) => `${n} : ${c ? c.status : 'pas encore planifié'}`).join(' · ')}…`)
     await sleep(10_000)
   }
-  if (ci?.conclusion !== 'success') fail(`CI « ${CI_CHECK} » : ${ci?.conclusion ?? 'non terminée'} — rien n'a été fusionné`)
-  console.log(`  ✓ ${CI_CHECK}`)
+  for (const [name, c] of found) {
+    if (c?.conclusion !== 'success') fail(`« ${c?.name ?? name} » : ${c?.conclusion ?? 'non terminé'}${c ? ` — ${c.details_url}` : ''} — rien n'a été fusionné`)
+    console.log(`  ✓ ${c.name}`)
+  }
 
   step('Fusion en squash')
   try { runLive('gh', ['pr', 'merge', pr, '--squash', '--delete-branch']) }

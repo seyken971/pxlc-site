@@ -105,7 +105,7 @@ checkout → node 24 → npm install → lint → typecheck
 → a11y static → a11y runtime (Playwright Chromium)
 ```
 
-Workers Builds ne l'attend pas : `main` ne reçoit que des PR fusionnées par `npm run release`, qui exige cette CI verte avant de fusionner, puis attend le build Cloudflare du commit de fusion et vérifie la prod.
+Workers Builds ne l'attend pas : `main` ne reçoit que des PR fusionnées par `npm run release`, qui exige cette CI et la prévisualisation Cloudflare de la PR vertes avant de fusionner, puis attend le build Cloudflare du commit de fusion et vérifie la prod.
 
 En-têtes HTTP (sécurité, cache immuable de `/_astro/*`) : `public/_headers`, lu par Cloudflare au déploiement. La CSP reste émise en `<meta>` par Astro.
 
