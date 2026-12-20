@@ -36,3 +36,6 @@ TASKS.md
 
 # Snapshot SEO de travail (régénéré par seo-check)
 docs/seo-current
+
+# État local de wrangler dev (miniflare)
+.wrangler/

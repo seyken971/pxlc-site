@@ -11,7 +11,7 @@
  * script sert dist/ sur un port libre (static-server.mjs), ouvre la page dans
  * le Chromium de Playwright — déjà installé pour l'audit a11y — et imprime en
  * média print (la toolbar écran disparaît). Le PDF est un binaire committé,
- * servi tel quel par GitHub Pages : la CI ne le régénère pas, toute
+ * servi tel quel par Cloudflare : la CI ne le régénère pas, toute
  * modification de la page se relance et se committe avec lui.
  *
  * Garde-fous (exit 1) :

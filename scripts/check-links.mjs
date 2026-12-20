@@ -4,8 +4,9 @@
  * mort. Pour chaque page de dist :
  *
  *  - tout href interne doit résoudre vers un fichier émis (page/, asset) ;
- *  - toute page interne doit porter le slash final (parité canonical
- *    GitHub Pages — la forme sans slash 301-redirige) ;
+ *  - toute page interne doit porter le slash final (forme canonique ;
+ *    Cloudflare 307-redirige la forme sans slash, html_handling
+ *    auto-trailing-slash de wrangler.jsonc) ;
  *  - les ancres #fragment vers une page interne doivent exister dans la cible ;
  *  - tout lien vers un asset (PDF…) porte data-astro-prefetch="false" : le
  *    prefetch viewport d'Astro ne filtre pas les extensions et chargerait le
@@ -36,12 +37,13 @@ const exists = async (path) => {
   catch { return false }
 }
 
-// Fichiers que GitHub Pages exige : .nojekyll et CNAME viennent de public/ et
-// disparaîtraient en silence — sans eux, le domaine et les chemins en
-// _underscore cassent. Vérifié ici plutôt qu'en étape CI à part.
+// Fichiers de public/ qui disparaîtraient en silence : _headers porte les
+// en-têtes HTTP lus par Cloudflare (sécurité, cache des assets hachés) — sans
+// lui, le site reste en ligne mais les perd. Vérifié ici plutôt qu'en étape CI
+// à part.
 // La clé IndexNow (scripts/indexnow.mjs) doit être servie à la racine : sans
 // elle, toute soumission est rejetée et la clé devient invalide côté moteurs.
-const REQUIRED = ['index.html', 'sitemap-index.xml', 'robots.txt', '.nojekyll', 'CNAME', '95297c18fa0da7e41418297e1cede680.txt']
+const REQUIRED = ['index.html', 'sitemap-index.xml', 'robots.txt', '_headers', '95297c18fa0da7e41418297e1cede680.txt']
 
 const main = async () => {
   const missing = []
@@ -91,7 +93,7 @@ const main = async () => {
       }
 
       if (!pathname.endsWith('/')) {
-        errors.push(`${route} → ${href} : slash final manquant (parité canonical GitHub Pages)`)
+        errors.push(`${route} → ${href} : slash final manquant (forme canonique)`)
         continue
       }
       if (!idsByRoute.has(pathname)) {

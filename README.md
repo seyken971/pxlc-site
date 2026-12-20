@@ -12,8 +12,8 @@ Déployé sur **https://pxlc.fr**.
 | Images        | `astro:assets` (sources `src/assets/photos/`, WebP auto)                                |
 | Icônes        | SVG vendorées dans `src/icons/` (imports natifs Astro — Lucide, Simple Icons)            |
 | Fonts         | woff2 auto-hébergées (`fonts.css` écrit à la main, pas de Google CDN)                   |
-| Hosting       | Cloudflare Workers (Static Assets) — build statique dans `dist/`, déployé via `wrangler deploy` (`wrangler.jsonc`) |
-| CI            | GitHub Actions — lint + typecheck + build (gates) + a11y + deploy (bloquant) · Lighthouse et liens externes (lychee) hebdo (info) |
+| Hosting       | Cloudflare Workers (Static Assets) — build statique dans `dist/`, déployé par Workers Builds, l'intégration Git de Cloudflare (`wrangler.jsonc`) |
+| CI            | GitHub Actions `ci.yml` — lint + typecheck + build (gates) + a11y (bloquant pour `npm run release`) · Lighthouse et liens externes (lychee) hebdo (info) |
 | Environnement | Node 24 LTS                                                                             |
 
 ## Démarrage rapide
@@ -95,14 +95,19 @@ Le diff doit être vide hors deltas volontaires, déclarés dans la PR. Après u
 
 ## CI
 
-Le pipeline `deploy.yml` tourne sur `push main` et sur chaque **pull request** :
+Le déploiement est fait par **Cloudflare Workers Builds** (intégration Git du Worker `pxlc-site`, configurée dans le tableau de bord Cloudflare) : chaque push sur `main` est construit et publié en production, chaque PR reçoit un build de prévisualisation (check « Workers Builds: pxlc-site »).
+
+Le workflow `ci.yml` est la gate de qualité, sur `push main` et sur chaque **pull request** :
 
 ```
 checkout → node 24 → npm install → lint → typecheck
-→ build (gates pre/post) → verify output (index, sitemap, robots, .nojekyll, CNAME)
+→ build (gates pre/post) → verify output (index, sitemap, robots, _headers, clé IndexNow)
 → a11y static → a11y runtime (Playwright Chromium)
-→ wrangler deploy vers Cloudflare (main uniquement)
 ```
+
+Workers Builds ne l'attend pas : `main` ne reçoit que des PR fusionnées par `npm run release`, qui exige cette CI verte avant de fusionner, puis attend le build Cloudflare du commit de fusion et vérifie la prod.
+
+En-têtes HTTP (sécurité, cache immuable de `/_astro/*`) : `public/_headers`, lu par Cloudflare au déploiement. La CSP reste émise en `<meta>` par Astro.
 
 Le workflow `lighthouse.yml` tourne chaque dimanche 18 h UTC (non-bloquant, summary Markdown dans l'onglet Actions).
 

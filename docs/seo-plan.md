@@ -20,8 +20,9 @@ HCSP, est abandonné avec le blog (26 août 2026). Le site tient désormais en
 - **Crawlers IA** : posture « bloquer l'entraînement / autoriser la recherche »
   via des groupes explicites dans `public/robots.txt`, maintenu à la main. Pas
   de Content-Signal (coûte 8 points Lighthouse).
-- **Mesure** : Google Search Console uniquement. Site statique GitHub Pages,
-  pas d'analytics runtime.
+- **Mesure** : Google Search Console uniquement. Site statique servi par
+  Cloudflare Workers (GitHub Pages jusqu'en décembre 2026), pas d'analytics
+  runtime.
 - **Funnel** : RDV-first — « Réserver un échange de 20 min » (lien de rendez-vous, `IDENTITY.bookingUrl`) est l'unique action
   de conversion primaire ; devis et plaquette en secondaire.
 - **Local** : fiche Google Business Profile liée au nœud schema `#identity`,
@@ -32,8 +33,9 @@ HCSP, est abandonné avec le blog (26 août 2026). Le site tient désormais en
   « · PXLC »), description effective ≤ 120. Source unique dans
   `scripts/seo-limits.mjs`, appliquée par ds-lint R7 aux objets `seo` des
   pages et à `src/config/site.ts`.
-- **Trailing slash** : activé (alignement canonical/sitemap avec GitHub Pages,
-  qui 301-redirige la forme sans slash).
+- **Trailing slash** : activé (alignement canonical/sitemap sur la forme
+  servie ; Cloudflare redirige la forme sans slash en 307, GitHub Pages le
+  faisait en 301).
 - **Graphe schema.org** : écrit à la main dans `src/lib/schema.ts`, typé par
   `schema-dts`. Pas de module générateur — la sortie de `nuxt-schema-org`
   avait laissé des scories (nœud dupliqué, `ReadAction`, `@id` machine)
@@ -108,5 +110,6 @@ Google Search Console, revue manuelle. Points d'attention connus :
 - Les pages non indexées de juillet 2026 étaient un problème de trailing
   slash, résolu le 13 juillet.
 - La suppression du blog retire ~20 URL de l'index. Elles répondront 404
-  (GitHub Pages ne permet ni 410 ni redirection serveur) : la désindexation
+  (choix fait sous GitHub Pages, sans 410 ni redirection serveur possible ;
+  Cloudflare lirait un fichier `_redirects`) : la désindexation
   se fera au rythme des recrawls, sans action possible côté site.

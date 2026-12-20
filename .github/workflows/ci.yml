@@ -1,4 +1,9 @@
-name: Deploy to Cloudflare
+name: CI
+
+# Gate de qualité seule : le déploiement est fait par Cloudflare (Workers
+# Builds, intégration Git du Worker pxlc-site), qui construit et publie main à
+# chaque push et une prévisualisation pour chaque PR. La fusion sur main passe
+# par `npm run release`, qui attend que ce workflow soit vert.
 
 on:
   push:
@@ -6,19 +11,16 @@ on:
   pull_request:
   workflow_dispatch:
 
-# contents: read suffit : le déploiement passe par un jeton d'API Cloudflare
-# (secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID), pas par GitHub.
 permissions:
   contents: read
 
 # Groupe scopé par ref pour que les PRs Dependabot ne s'annulent pas mutuellement
 # ni le run main. cancel-in-progress conditionnel à la ref :
-#   - main = déploiement de production : on NE coupe JAMAIS un run en cours
-#     (un upload interrompu laisserait un déploiement à moitié fait). Les
-#     pushes main successifs se mettent en file — le dernier gagne.
+#   - main : on ne coupe pas un run en cours ; les pushes main successifs se
+#     mettent en file — le dernier gagne.
 #   - PR / branches : on garde l'annulation des runs redondants (économie CI).
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
@@ -54,7 +56,7 @@ jobs:
         #   prebuild  = gen:tokens → design → ds-lint
         #   build     = astro build (pages statiques dans dist/)
         #   postbuild = check-links (dont les fichiers obligatoires :
-        #               .nojekyll, CNAME, robots, sitemap) → schema-check →
+        #               _headers, robots, sitemap, clé IndexNow) → schema-check →
         #               seo-lint →
         #               seo-check (dist contre docs/seo-baseline : une PR qui
         #               change le SEO sans recapturer la baseline échoue ici)
@@ -70,7 +72,7 @@ jobs:
 
       - name: Install Playwright Chromium
         # Sans --with-deps : les libs système de Chromium sont déjà sur l'image
-        # ubuntu-latest, et l'apt-get du flag peut figer le job. Si une future
+        # ubuntu du runner, et l'apt-get du flag peut figer le job. Si une future
         # image perd une lib, remettre
         # `--with-deps` avec DEBIAN_FRONTEND=noninteractive et NEEDRESTART_MODE=a.
         timeout-minutes: 5
@@ -81,14 +83,3 @@ jobs:
         # un vrai navigateur (color-contrast, target-size) et les états
         # dynamiques (menu mobile ouvert, FAQ dépliée).
         run: npm run a11y:runtime
-
-      - name: Deploy to Cloudflare Workers
-        # Envoie dist/ (config : wrangler.jsonc) — seulement les fichiers
-        # modifiés. Cloudflare bascule sur la nouvelle version en une fois :
-        # pas d'état intermédiaire visible.
-        if: github.ref == 'refs/heads/main'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy

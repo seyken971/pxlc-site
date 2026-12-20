@@ -2,21 +2,26 @@
 /**
  * scripts/release.mjs
  * Sortie d'une PR en une commande : attend la CI, fusionne en squash, attend
- * le déploiement Cloudflare du commit de fusion, puis vérifie la prod.
+ * le déploiement Cloudflare (Workers Builds) du commit de fusion, puis vérifie la prod.
  *
  *   npm run release -- 254      (numéro de PR)
  *   npm run release             (PR de la branche courante)
  *
  * Étapes :
- *   1. gh pr checks --watch     — la CI de la PR doit être verte ;
+ *   1. CI de la PR : le check « build » (workflow CI) doit être vert sur la
+ *      tête de la PR ; la prévisualisation Workers Builds est affichée, non
+ *      bloquante ;
  *   2. gh pr merge --squash --delete-branch ;
  *   3. git fetch origin main — le commit de fusion est lu sur origin/main,
  *      puis bascule sur main (ff-only) si elle n'est pas occupée par un autre
  *      worktree — sinon la branche courante est conservée ;
- *   4. run « Deploy to Cloudflare » du commit de fusion (poll 10 s, 3 min max
- *      — un run peut mettre du temps à être planifié), puis gh run watch ;
+ *   4. check « Workers Builds » du commit de fusion (build et déploiement par
+ *      l'intégration Git de Cloudflare) : poll 10 s, 10 min max, doit finir
+ *      en succès ;
  *   5. prod : chaque <loc> du sitemap répond 200 avec un canonical égal à
  *      l'URL, et la liste des URLs est celle du build local (dist) s'il existe ;
+ *      l'accueil porte les en-têtes de public/_headers (sinon Cloudflare ne
+ *      les a pas lus) ;
  *   6. IndexNow : soumet les pages dont le lastmod porte le commit de fusion
  *      (scripts/indexnow.mjs) — jamais bloquant, `npm run indexnow -- --all`
  *      pour tout resoumettre.
@@ -30,7 +35,8 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { submitIndexNow } from './indexnow.mjs'
 
 const SITE = 'https://pxlc.fr'
-const WORKFLOW = 'Deploy to Cloudflare'
+const CI_CHECK = 'build'
+const DEPLOY_CHECK = 'Workers Builds'
 
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...opts }).trim()
 const runLive = (cmd, args) => execFileSync(cmd, args, { stdio: 'inherit' })
@@ -47,13 +53,27 @@ const main = async () => {
     try { pr = String(json('gh', ['pr', 'view', '--json', 'number']).number) }
     catch { fail('aucune PR pour la branche courante — passer le numéro : npm run release -- <n>') }
   }
-  const { title, state, headRefName } = json('gh', ['pr', 'view', pr, '--json', 'title,state,headRefName'])
+  const { title, state, headRefName, headRefOid } = json('gh', ['pr', 'view', pr, '--json', 'title,state,headRefName,headRefOid'])
   if (state !== 'OPEN') fail(`PR #${pr} n'est pas ouverte (${state})`)
   console.log(`PR #${pr} — ${title} (${headRefName})`)
 
   step('CI de la PR')
-  try { runLive('gh', ['pr', 'checks', pr, '--watch', '--fail-fast', '--interval', '10']) }
-  catch { fail('la CI de la PR a échoué — rien n\'a été fusionné') }
+  // Seul le check « build » du workflow CI bloque (15 min max, son timeout) :
+  // la prévisualisation Workers Builds est signalée sans bloquer.
+  let ci = null
+  for (let i = 0; i < 90; i++) {
+    const { check_runs: checks } = json('gh', ['api', `repos/{owner}/{repo}/commits/${headRefOid}/check-runs`])
+    ci = checks.find(c => c.name === CI_CHECK) ?? null
+    if (ci?.status === 'completed') {
+      const preview = checks.find(c => c.name.startsWith(DEPLOY_CHECK))
+      if (preview) console.log(`  ${preview.conclusion === 'success' ? '✓' : '!'} ${preview.name} : ${preview.conclusion ?? preview.status} (non bloquant)`)
+      break
+    }
+    if (i % 6 === 0) console.log(`  ${CI_CHECK} : ${ci ? ci.status : 'pas encore planifié'}…`)
+    await sleep(10_000)
+  }
+  if (ci?.conclusion !== 'success') fail(`CI « ${CI_CHECK} » : ${ci?.conclusion ?? 'non terminée'} — rien n'a été fusionné`)
+  console.log(`  ✓ ${CI_CHECK}`)
 
   step('Fusion en squash')
   try { runLive('gh', ['pr', 'merge', pr, '--squash', '--delete-branch']) }
@@ -77,16 +97,21 @@ const main = async () => {
     console.log('  main occupée par un autre worktree : branche courante conservée')
   }
 
-  step(`Run « ${WORKFLOW} » du commit de fusion`)
-  let runId = null
-  for (let i = 0; i < 18 && !runId; i++) {
-    const runs = json('gh', ['run', 'list', '--branch', 'main', '--workflow', WORKFLOW, '--limit', '5', '--json', 'databaseId,headSha'])
-    runId = runs.find(r => r.headSha === sha)?.databaseId ?? null
-    if (!runId) await sleep(10_000)
+  step(`Check « ${DEPLOY_CHECK} » du commit de fusion`)
+  // Le check apparaît quand Cloudflare reçoit le push, puis se termine une
+  // fois le Worker publié.
+  let deploy = null
+  for (let i = 0; i < 60; i++) {
+    const { check_runs: checks } = json('gh', ['api', `repos/{owner}/{repo}/commits/${sha}/check-runs`])
+    deploy = checks.find(c => c.name.startsWith(DEPLOY_CHECK)) ?? null
+    if (deploy?.status === 'completed') break
+    if (i % 6 === 0) console.log(`  ${deploy ? deploy.status : 'pas encore planifié'}…`)
+    await sleep(10_000)
   }
-  if (!runId) fail(`aucun run planifié en 3 min — relancer par workflow_dispatch : gh workflow run "${WORKFLOW}"`)
-  try { runLive('gh', ['run', 'watch', String(runId), '--exit-status', '--interval', '10']) }
-  catch { fail(`run ${runId} en échec — gh run view ${runId}`) }
+  if (!deploy) fail(`aucun check « ${DEPLOY_CHECK} » en 10 min — l'intégration Git de Cloudflare est-elle active ?`)
+  if (deploy.status !== 'completed') fail(`« ${deploy.name} » toujours en cours après 10 min — ${deploy.details_url}`)
+  if (deploy.conclusion !== 'success') fail(`« ${deploy.name} » : ${deploy.conclusion} — journal : ${deploy.details_url}`)
+  console.log(`  ✓ ${deploy.name}`)
 
   step('Vérification de la prod')
   const sitemapRes = await fetch(`${SITE}/sitemap-0.xml`, { cache: 'no-store' })
@@ -113,6 +138,10 @@ const main = async () => {
   }
   console.log(rows.join('\n'))
   if (!ok) fail('au moins une page de prod ne répond pas comme attendu')
+
+  const home = await fetch(`${SITE}/`, { cache: 'no-store' })
+  if (home.headers.get('x-content-type-options') !== 'nosniff') fail('en-têtes de public/_headers absents de la prod')
+  console.log('  ✓ en-têtes HTTP de public/_headers servis')
 
   step('IndexNow')
   await submitIndexNow({ since: run('git', ['log', '-1', '--format=%cI', sha]) })
