@@ -107,7 +107,7 @@ checkout → node 24 → npm install → lint → typecheck
 
 Workers Builds ne l'attend pas : `main` ne reçoit que des PR fusionnées par `npm run release`, qui exige cette CI et la prévisualisation Cloudflare de la PR vertes avant de fusionner, puis attend le build Cloudflare du commit de fusion et vérifie la prod.
 
-En-têtes HTTP (sécurité, cache immuable de `/_astro/*`) : `public/_headers`, lu par Cloudflare au déploiement. La CSP reste émise en `<meta>` par Astro.
+En-têtes HTTP (sécurité, cache immuable de `/_astro/*`) : `public/_headers`, lu par Cloudflare au déploiement. Redirections des anciennes URL : `dist/_redirects`, écrit en fin de build depuis la table `REDIRECTS` d'`astro.config.mjs` (301 vers une page du site, 302 vers un site tiers). La CSP reste émise en `<meta>` par Astro.
 
 Le workflow `lighthouse.yml` tourne chaque dimanche 18 h UTC (non-bloquant, summary Markdown dans l'onglet Actions).
 

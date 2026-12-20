@@ -20,7 +20,8 @@
  *   5. prod : chaque <loc> du sitemap répond 200 avec un canonical égal à
  *      l'URL, et la liste des URLs est celle du build local (dist) s'il existe ;
  *      l'accueil porte les en-têtes de public/_headers (sinon Cloudflare ne
- *      les a pas lus) ;
+ *      les a pas lus) et /propos/ répond par une 301 vers /a-propos/
+ *      (dist/_redirects) ;
  *   6. IndexNow : soumet les pages dont le lastmod porte le commit de fusion
  *      (scripts/indexnow.mjs) — jamais bloquant, `npm run indexnow -- --all`
  *      pour tout resoumettre.
@@ -141,6 +142,10 @@ const main = async () => {
   const home = await fetch(`${SITE}/`, { cache: 'no-store' })
   if (home.headers.get('x-content-type-options') !== 'nosniff') fail('en-têtes de public/_headers absents de la prod')
   console.log('  ✓ en-têtes HTTP de public/_headers servis')
+
+  const old = await fetch(`${SITE}/propos/`, { cache: 'no-store', redirect: 'manual' })
+  if (old.status !== 301 || old.headers.get('location') !== '/a-propos/') fail(`/propos/ : HTTP ${old.status} → ${old.headers.get('location')} (attendu 301 → /a-propos/, dist/_redirects)`)
+  console.log('  ✓ redirections 301 de dist/_redirects servies')
 
   step('IndexNow')
   await submitIndexNow({ since: run('git', ['log', '-1', '--format=%cI', sha]) })

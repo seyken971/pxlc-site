@@ -37,13 +37,14 @@ const exists = async (path) => {
   catch { return false }
 }
 
-// Fichiers de public/ qui disparaîtraient en silence : _headers porte les
-// en-têtes HTTP lus par Cloudflare (sécurité, cache des assets hachés) — sans
-// lui, le site reste en ligne mais les perd. Vérifié ici plutôt qu'en étape CI
+// Fichiers qui disparaîtraient en silence : _headers (public/) porte les
+// en-têtes HTTP lus par Cloudflare (sécurité, cache des assets hachés),
+// _redirects (écrit en fin de build par astro.config.mjs) les 301 des
+// anciennes URL — sans eux, le site reste en ligne mais les perd. Vérifié ici plutôt qu'en étape CI
 // à part.
 // La clé IndexNow (scripts/indexnow.mjs) doit être servie à la racine : sans
 // elle, toute soumission est rejetée et la clé devient invalide côté moteurs.
-const REQUIRED = ['index.html', 'sitemap-index.xml', 'robots.txt', '_headers', '95297c18fa0da7e41418297e1cede680.txt']
+const REQUIRED = ['index.html', 'sitemap-index.xml', 'robots.txt', '_headers', '_redirects', '95297c18fa0da7e41418297e1cede680.txt']
 
 const main = async () => {
   const missing = []

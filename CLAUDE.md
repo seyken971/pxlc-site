@@ -176,6 +176,11 @@ texte : elle assimile l'espace insécable à l'espace simple.
   `pxlc-site`, réglée dans le tableau de bord Cloudflare) publie chaque push
   sur main et une prévisualisation par PR. Il n'attend pas la CI GitHub
   (`ci.yml`, gate seule) : ne rien pousser sur main hors `npm run release`.
+- Redirections : table `REDIRECTS` d'`astro.config.mjs`, source unique. Le
+  build en tire `dist/_redirects` (301 vers une page du site, 302 vers un site
+  tiers), servi par Cloudflare avant les fichiers ; les pages meta refresh
+  d'Astro ne servent plus qu'en dev. Ajouter un renvoi = une ligne dans la
+  table.
 - En-têtes HTTP (sécurité, cache immuable de `/_astro/*`) : `public/_headers`,
   lu par wrangler au déploiement et exigé par check-links. La CSP, elle,
   reste en `<meta>`.

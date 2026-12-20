@@ -109,7 +109,11 @@ Google Search Console, revue manuelle. Points d'attention connus :
   vivant — vérifier le 200 en direct, puis demander une indexation.
 - Les pages non indexées de juillet 2026 étaient un problème de trailing
   slash, résolu le 13 juillet.
-- La suppression du blog retire ~20 URL de l'index. Elles répondront 404
-  (choix fait sous GitHub Pages, sans 410 ni redirection serveur possible ;
-  Cloudflare lirait un fichier `_redirects`) : la désindexation
-  se fera au rythme des recrawls, sans action possible côté site.
+- La suppression du blog retire ~20 URL de l'index. Elles répondent 404
+  (choix fait sous GitHub Pages, sans 410 ni redirection serveur possible) :
+  la désindexation se fait au rythme des recrawls.
+- Anciennes URL qui ont un équivalent (`/propos/`, `/andy-zebus/`,
+  `/references/`, `/services/`, `/structures/`) : vraies 301 depuis
+  décembre 2026 (`dist/_redirects`, généré depuis la table `REDIRECTS` de
+  `astro.config.mjs`), au lieu des pages meta refresh de GitHub Pages. Le lien
+  court `/rdv/` est en 302 : sa cible, l'outil de rendez-vous, peut changer.
