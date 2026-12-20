@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy to Cloudflare
 
 on:
   push:
@@ -6,19 +6,19 @@ on:
   pull_request:
   workflow_dispatch:
 
-# contents: read au niveau global (checkout dans build).
-# pages: write + id-token: write limités au job deploy uniquement.
+# contents: read suffit : le déploiement passe par un jeton d'API Cloudflare
+# (secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID), pas par GitHub.
 permissions:
   contents: read
 
 # Groupe scopé par ref pour que les PRs Dependabot ne s'annulent pas mutuellement
 # ni le run main. cancel-in-progress conditionnel à la ref :
-#   - main = déploiement de production : on NE coupe JAMAIS un run en cours,
-#     sinon actions/deploy-pages émet « Deployment cancelled ». Les pushes main
-#     successifs se mettent en file au lieu de s'annuler — le dernier gagne.
+#   - main = déploiement de production : on NE coupe JAMAIS un run en cours
+#     (un upload interrompu laisserait un déploiement à moitié fait). Les
+#     pushes main successifs se mettent en file — le dernier gagne.
 #   - PR / branches : on garde l'annulation des runs redondants (économie CI).
 concurrency:
-  group: pages-${{ github.ref }}
+  group: deploy-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
@@ -53,7 +53,7 @@ jobs:
         # avec les hooks npm du build :
         #   prebuild  = gen:tokens → design → ds-lint
         #   build     = astro build (pages statiques dans dist/)
-        #   postbuild = check-links (dont les fichiers que Pages exige :
+        #   postbuild = check-links (dont les fichiers obligatoires :
         #               .nojekyll, CNAME, robots, sitemap) → schema-check →
         #               seo-lint →
         #               seo-check (dist contre docs/seo-baseline : une PR qui
@@ -82,41 +82,13 @@ jobs:
         # dynamiques (menu mobile ouvert, FAQ dépliée).
         run: npm run a11y:runtime
 
-      - name: Setup Pages
+      - name: Deploy to Cloudflare Workers
+        # Envoie dist/ (config : wrangler.jsonc) — seulement les fichiers
+        # modifiés. Cloudflare bascule sur la nouvelle version en une fois :
+        # pas d'état intermédiaire visible.
         if: github.ref == 'refs/heads/main'
-        uses: actions/configure-pages@v6
-
-      - name: Upload artifact
-        if: github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v5
+        uses: cloudflare/wrangler-action@v3
         with:
-          path: dist
-
-  deploy:
-    needs: build
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
-        # continue-on-error : un échec transitoire de Pages (statut `error`
-        # immédiat ou `deployment_queued` jusqu'au timeout) ne fait pas tomber
-        # le job — l'étape de retry ci-dessous relance un déploiement propre.
-        continue-on-error: true
-
-      # Retry unique. `steps.deployment.outcome` reflète le résultat réel de
-      # l'étape (`failure`) même quand `continue-on-error` masque son
-      # `conclusion` en `success`. Pas de continue-on-error ici : un second
-      # échec fait tomber le job, on ne masque donc pas une vraie panne Pages.
-      - name: Deploy to GitHub Pages (retry)
-        id: deployment-retry
-        if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v5
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

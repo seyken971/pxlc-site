@@ -2,7 +2,7 @@
 /**
  * scripts/release.mjs
  * Sortie d'une PR en une commande : attend la CI, fusionne en squash, attend
- * le déploiement GitHub Pages du commit de fusion, puis vérifie la prod.
+ * le déploiement Cloudflare du commit de fusion, puis vérifie la prod.
  *
  *   npm run release -- 254      (numéro de PR)
  *   npm run release             (PR de la branche courante)
@@ -13,7 +13,7 @@
  *   3. git fetch origin main — le commit de fusion est lu sur origin/main,
  *      puis bascule sur main (ff-only) si elle n'est pas occupée par un autre
  *      worktree — sinon la branche courante est conservée ;
- *   4. run « Deploy to GitHub Pages » du commit de fusion (poll 10 s, 3 min max
+ *   4. run « Deploy to Cloudflare » du commit de fusion (poll 10 s, 3 min max
  *      — un run peut mettre du temps à être planifié), puis gh run watch ;
  *   5. prod : chaque <loc> du sitemap répond 200 avec un canonical égal à
  *      l'URL, et la liste des URLs est celle du build local (dist) s'il existe ;
@@ -30,7 +30,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { submitIndexNow } from './indexnow.mjs'
 
 const SITE = 'https://pxlc.fr'
-const WORKFLOW = 'Deploy to GitHub Pages'
+const WORKFLOW = 'Deploy to Cloudflare'
 
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...opts }).trim()
 const runLive = (cmd, args) => execFileSync(cmd, args, { stdio: 'inherit' })

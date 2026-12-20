@@ -2,7 +2,7 @@
 
 Site vitrine de PXLC (soutien à la parentalité, spécialité numérique et écrans,
 Guadeloupe). Astro, site 100 %
-statique déployé sur GitHub Pages (`dist/`), zéro JavaScript expédié hors
+statique déployé sur Cloudflare Workers (`dist/`, `wrangler.jsonc`), zéro JavaScript expédié hors
 quelques scripts vanilla inline (thème, menu mobile, formulaire, filtres).
 
 Mission en une phrase (à reprendre verbatim, seule phrase où PXLC est sujet) :
@@ -160,7 +160,7 @@ texte : elle assimile l'espace insécable à l'espace simple.
 ## Stack & architecture — pièges à connaître
 
 - Zéro île hydratée : toute l'interactivité est en `<script>` vanilla dans
-  les composants `.astro`. GitHub Pages n'a pas de runtime : aucune API route.
+  les composants `.astro`. Site servi en fichiers statiques (aucun code Worker) : aucune API route.
   Seul script ajouté par Astro : le prefetch natif (`prefetch` dans
   `astro.config.mjs`, stratégie `viewport`), qui précharge les pages liées
   dès que leurs liens sont visibles.
