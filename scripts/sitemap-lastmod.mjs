@@ -12,15 +12,25 @@
  * composants qu'elle importe. Une refonte de composant partagé ne bouge donc
  * pas les lastmod — sous-déclarer vaut mieux que crier au loup.
  *
- * Prérequis CI : un clone complet (`fetch-depth: 0`). Sur un clone
- * superficiel, l'historique est absent et tout retombe sur le repli.
+ * Prérequis : l'historique git complet. La CI GitHub clone avec
+ * `fetch-depth: 0` ; Cloudflare Workers Builds clone en superficiel : on
+ * complète alors l'historique (`git fetch --unshallow`) avant de lire les
+ * dates. Si c'est impossible (hors ligne, pas de remote), tout retombe sur le
+ * repli, et le build le signale.
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 
-const git = (args) => {
+const git = (args, timeout) => {
   try {
-    return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    return execFileSync('git', args, {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout,
+      // Jamais d'invite d'identifiants : un fetch sans accès échoue, il ne
+      // bloque pas le build.
+      env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+    }).trim()
   }
   catch {
     return ''
@@ -38,7 +48,15 @@ const pageSource = (pathname) => {
  * @param {string} fallback horodatage du build, utilisé en dernier recours
  */
 export const createLastmod = (fallback) => {
-  const shallow = git(['rev-parse', '--is-shallow-repository']) !== 'false'
+  const isShallow = () => git(['rev-parse', '--is-shallow-repository']) !== 'false'
+  let shallow = isShallow()
+  if (shallow) {
+    git(['fetch', '--unshallow', '--quiet', '--no-tags', 'origin'], 120_000)
+    shallow = isShallow()
+    console.log(shallow
+      ? 'sitemap-lastmod: clone superficiel, historique introuvable — lastmod = horodatage du build'
+      : 'sitemap-lastmod: clone superficiel complété (git fetch --unshallow) — lastmod = date du dernier commit de chaque page')
+  }
   const cache = new Map()
 
   return (url) => {
