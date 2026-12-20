@@ -11,7 +11,7 @@ import { IDENTITY } from '../config/identity'
 // Date de dernière mise à jour du contenu légal — à mettre à jour à la main
 // (pas la date du build).
 const lastUpdated = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
-  .format(new Date('2026-10-03T12:00:00'))
+  .format(new Date('2026-12-20T12:00:00'))
 
 const seo = {
   title: 'Mentions légales',
@@ -96,7 +96,7 @@ const schemaGraph = pageGraph({
         <h2>Hébergement</h2>
         <p>
           Le site est hébergé par <strong>Cloudflare, Inc.</strong> (101 Townsend Street,
-          San Francisco, CA 94107, États-Unis —
+          San Francisco, CA 94107, États-Unis, +1&nbsp;650&nbsp;319&nbsp;8930 —
           <a href="https://www.cloudflare.com/fr-fr/" target="_blank" rel="noopener noreferrer">cloudflare.com</a>)
           et servi via <em>Cloudflare Workers</em>, sans publicité ni traceurs additionnels.
         </p>
@@ -116,7 +116,9 @@ const schemaGraph = pageGraph({
           préférence de thème&nbsp;; il ne quitte jamais votre navigateur. Le site ne comporte aucun
           formulaire&nbsp;: la demande de devis s’écrit depuis votre propre messagerie, vers
           <a href={`mailto:${IDENTITY.email}`}>{IDENTITY.email}</a>. Comme hébergeur,
-          GitHub enregistre l’adresse IP des visiteurs du site à des fins de sécurité.
+          Cloudflare traite l’adresse IP des visiteurs pour acheminer les pages et protéger le site
+          contre les abus&nbsp;; ce transfert vers les États-Unis est encadré par le Data Privacy Framework
+          UE–États-Unis, auquel Cloudflare est certifié (<a href="https://www.cloudflare.com/fr-fr/privacypolicy/" target="_blank" rel="noopener noreferrer">politique de confidentialité de Cloudflare</a>).
         </p>
         <p>
           Lorsque vous me contactez par email ou via <a href={IDENTITY.bookingUrl} target="_blank" rel="noopener noreferrer">{IDENTITY.bookingUrlDisplay}</a>,
