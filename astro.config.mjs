@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { writeFile } from 'node:fs/promises'
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 import { createLastmod } from './scripts/sitemap-lastmod.mjs'
@@ -17,30 +18,50 @@ const lastmodFor = createLastmod(buildStamp)
 
 // Astro émet la CSP en <meta> sur chaque page, avec les hashes des scripts et
 // styles qu'il traite — les autres en-têtes HTTP (sécurité, cache) sont dans
-// public/_headers. Restent à
-// déclarer à la main le script anti-flash (`is:inline`, donc non traité par
-// Astro) — le JSON-LD, lui, est haché page par page dans BaseLayout.
+// public/_headers. Reste à déclarer à la main le script anti-flash
+// (`is:inline`, donc non traité par Astro) — le JSON-LD, lui, est haché page par page dans BaseLayout.
 const themeScriptHash = `sha256-${createHash('sha256').update(THEME_SCRIPT, 'utf8').digest('base64')}`
+
+// Anciennes URL encore connues de Google (Search Console, 23/10/2026) qui ont
+// un équivalent : Cloudflare répond par une vraie 301 (dist/_redirects, écrit
+// à la fin du build depuis cette table). Astro émet en plus une page meta
+// refresh (noindex, canonical vers la cible), servie seulement hors
+// Cloudflare (astro dev, preview).
+// Les URL sans équivalent restent en 404. Garder chaque renvoi au moins un
+// an : Google ne transfère l'indexation qu'après plusieurs passages, et
+// /structures/, retiré un mois après la refonte, était encore indexée en 404.
+const REDIRECTS = {
+  '/andy-zebus/': '/a-propos/',
+  '/propos/': '/a-propos/',
+  '/references/': '/projets/',
+  '/services/': '/',
+  '/structures/': '/projets/',
+  // Lien court de réservation, seul lien affiché par le site et la plaquette :
+  // renvoie vers l'outil de rendez-vous (src/config/identity.ts).
+  '/rdv/': IDENTITY.bookingTarget,
+}
+
+// dist/_redirects : une ligne par forme d'URL (avec et sans slash final,
+// Cloudflare compare le chemin exact). Les règles passent avant les fichiers
+// statiques : les pages meta refresh ne sont jamais servies en prod.
+// 301 pour une page du site (transfert d'indexation) ; 302 vers un site tiers
+// (/rdv/) : une 301 resterait en cache chez les visiteurs si l'outil de
+// rendez-vous change.
+const cloudflareRedirects = {
+  name: 'pxlc:cloudflare-redirects',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      const lines = Object.entries(REDIRECTS).flatMap(([from, to]) =>
+        [from, from.replace(/\/$/, '')].map(path => `${path} ${to} ${to.startsWith('/') ? 301 : 302}`))
+      await writeFile(new URL('_redirects', dir), `${lines.join('\n')}\n`)
+    },
+  },
+}
 
 export default defineConfig({
   site: 'https://pxlc.fr',
   trailingSlash: 'always',
-  // Anciennes URL encore connues de Google (Search Console, 23/10/2026) qui ont
-  // un équivalent : sans adaptateur, Astro émet une page meta refresh (noindex,
-  // canonical vers la cible), lue comme permanente.
-  // Les URL sans équivalent restent en 404. Garder chaque renvoi au moins un
-  // an : Google ne transfère l'indexation qu'après plusieurs passages, et
-  // /structures/, retiré un mois après la refonte, était encore indexée en 404.
-  redirects: {
-    '/andy-zebus/': '/a-propos/',
-    '/propos/': '/a-propos/',
-    '/references/': '/projets/',
-    '/services/': '/',
-    '/structures/': '/projets/',
-    // Lien court de réservation, seul lien affiché par le site et la plaquette :
-    // renvoie vers l'outil de rendez-vous (src/config/identity.ts).
-    '/rdv/': IDENTITY.bookingTarget,
-  },
+  redirects: REDIRECTS,
   build: { format: 'directory' },
   // Préchargement natif : chaque lien interne est chargé dès qu'il devient
   // visible, la page suivante s'affiche sans attente. Requêtes same-origin
@@ -72,6 +93,7 @@ export default defineConfig({
     },
   },
   integrations: [
+    cloudflareRedirects,
     // Sitemap officiel : `dist/sitemap-index.xml` + `dist/sitemap-0.xml`.
     // Les pages 404/500 sont exclues par l'intégration ; le filtre retire les
     // pages en noindex (seo-lint refuse une page noindex dans le sitemap).
