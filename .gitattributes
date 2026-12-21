@@ -1,0 +1,4 @@
+# Fins de ligne LF dans le dépôt et sur le disque, quel que soit le réglage
+# core.autocrlf du poste : sans cela, Windows signale des fichiers modifiés
+# alors que seul le retour à la ligne diffère.
+* text=auto eol=lf
