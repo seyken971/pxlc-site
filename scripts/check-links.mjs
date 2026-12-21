@@ -10,7 +10,11 @@
  *  - les ancres #fragment vers une page interne doivent exister dans la cible ;
  *  - tout lien vers un asset (PDF…) porte data-astro-prefetch="false" : le
  *    prefetch viewport d'Astro ne filtre pas les extensions et chargerait le
- *    fichier entier dès que le lien devient visible.
+ *    fichier entier dès que le lien devient visible ;
+ *  - tout lien vers une URL du site qui redirige vers un tiers (/rdv/ →
+ *    Cal.com, lu dans dist/_redirects) porte aussi data-astro-prefetch="false" :
+ *    le prefetch suivrait la redirection et la CSP bloquerait la requête, avec
+ *    une erreur en console à chaque visite.
  *
  * La 404 racine est vérifiée comme les autres pages.
  *
@@ -21,6 +25,7 @@ import { join, relative, sep } from 'node:path'
 import { JSDOM } from 'jsdom'
 
 const BUILD_DIR = process.argv[2] || 'dist'
+const SITE_ORIGIN = 'https://pxlc.fr'
 
 const findHtml = async (dir) => {
   const out = []
@@ -45,6 +50,15 @@ const exists = async (path) => {
 // La clé IndexNow (scripts/indexnow.mjs) doit être servie à la racine : sans
 // elle, toute soumission est rejetée et la clé devient invalide côté moteurs.
 const REQUIRED = ['index.html', 'sitemap-index.xml', 'robots.txt', '_headers', '_redirects', '95297c18fa0da7e41418297e1cede680.txt']
+
+// Chemins du site redirigés vers un autre domaine : « /rdv/ https://… 302 ».
+const readThirdPartyRedirects = async () => {
+  const lines = (await readFile(join(BUILD_DIR, '_redirects'), 'utf8')).split('\n')
+  return new Set(lines
+    .map(line => line.trim().split(/\s+/))
+    .filter(([, to]) => /^https?:/.test(to ?? '') && new URL(to).origin !== SITE_ORIGIN)
+    .map(([from]) => from))
+}
 
 const main = async () => {
   const missing = []
@@ -74,9 +88,16 @@ const main = async () => {
     dom.window.close()
   }
 
+  const thirdPartyRedirects = await readThirdPartyRedirects()
   const errors = []
   for (const { route, links } of linksByPage) {
     for (const { href, prefetch } of links) {
+      // Avant le tri des externes : le lien court est écrit en URL absolue.
+      const url = new URL(href, `${SITE_ORIGIN}${route}`)
+      if (url.origin === SITE_ORIGIN && thirdPartyRedirects.has(url.pathname) && prefetch !== 'false') {
+        errors.push(`${route} → ${href} : data-astro-prefetch="false" manquant (redirigé vers un tiers, le prefetch serait bloqué par la CSP)`)
+      }
+
       // Externes, mailto/tel et ancres locales : hors périmètre.
       if (/^(https?:|mailto:|tel:|#)/.test(href)) continue
 

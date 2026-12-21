@@ -31,7 +31,7 @@ const markers = zone.map((nom, i) => ({ nom, num: i + 1, centroid: byName.get(no
     <g>
       {data.communes.map(c => (
         <path class:list={['commune-map__commune', { 'commune-map__commune--zone': zone.includes(c.nom) }]} d={c.d} vector-effect="non-scaling-stroke">
-          <title>{c.nom}</title>
+          <title>{c.nom.replaceAll('\'', '’')}</title>
         </path>
       ))}
     </g>

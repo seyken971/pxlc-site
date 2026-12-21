@@ -24,5 +24,5 @@ const label = external
 ---
 
 {external
-  ? <a class="linkout" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (nouvel onglet)`}><slot /></a>
+  ? <a class="linkout" href={href} data-astro-prefetch="false" target="_blank" rel="noopener noreferrer" aria-label={`${label} (nouvel onglet)`}><slot /></a>
   : <a class="linkout" href={href}><slot /></a>}

@@ -19,7 +19,7 @@ const { currentLabel } = Astro.props
 const crumbs = breadcrumbItems(Astro.url.pathname, currentLabel)
 ---
 
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+<nav class="breadcrumb" aria-label="Fil d’Ariane">
   <ol class="breadcrumb__list" role="list">
     {crumbs.map(c => (
       <li class="breadcrumb__item">

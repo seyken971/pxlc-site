@@ -14,3 +14,8 @@
 # Fichiers d'Astro au nom haché : leur contenu ne change jamais sous la même URL.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Polices auto-hébergées, préchargées sur chaque page. Leur nom n'est pas haché :
+# changer une police impose de renommer son fichier (fonts.css et preload).
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

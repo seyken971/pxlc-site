@@ -17,6 +17,10 @@ import { Image } from 'astro:assets'
 import PxlcMark from './PxlcMark.astro'
 import SiteBreadcrumb from './SiteBreadcrumb.astro'
 
+// `sizes` de la photo : le cadre 4/5 fait min(100 %, 48vh) de large
+// (.hero__media), et une photo carrée le remplit en hauteur, soit 1,25 fois
+// cette largeur — min(88vw, 48vh) × 1,25.
+
 interface Cta { label: string, href: string, external?: boolean }
 
 interface Props {
@@ -117,8 +121,8 @@ const hasLeadSlot = Astro.slots.has('lead')
             <Image
               src={photo}
               alt={photoAlt}
-              widths={[740, 1480]}
-              sizes="(max-width: 767px) 100vw, 740px"
+              widths={[480, 600, 740, 1480]}
+              sizes="min(110vw, 60vh)"
               format="webp"
               loading="eager"
               fetchpriority="high"
